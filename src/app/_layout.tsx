@@ -1,18 +1,40 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { useEffect } from 'react';
+import { DEFAULT_ACCENT_COLOR } from '../constants/defaults';
+import { initDatabase } from '../db/schema';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+export default function RootLayout() {
+  useEffect(() => {
+    initDatabase();
+  }, []);
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: DEFAULT_ACCENT_COLOR },
+        headerTintColor: '#FFFFFF',
+        headerTitleStyle: { fontWeight: '700' },
+        contentStyle: { backgroundColor: '#F3F4F6' },
+      }}
+    >
+      <Stack.Screen name="index" options={{ title: 'FormBrief' }} />
+      <Stack.Screen
+        name="scan"
+        options={{ title: 'Scan QR or Paste Link' }}
+      />
+      <Stack.Screen
+        name="drive"
+        options={{ title: 'Google Drive Files' }}
+      />
+      <Stack.Screen
+        name="presets"
+        options={{ title: 'Branding Presets' }}
+      />
+      <Stack.Screen
+        name="review/[id]"
+        options={{ title: 'Review & Overrides' }}
+      />
+      <Stack.Screen name="report/[id]" options={{ title: 'Survey Report' }} />
+    </Stack>
   );
 }

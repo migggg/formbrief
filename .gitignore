@@ -41,3 +41,12 @@ example
 # generated native folders
 /ios
 /android
+
+# SQLite & local env
+*.db
+*.db-wal
+*.db-shm
+.env
+
+# Optional: ignore test CSVs
+# test_*.csv
